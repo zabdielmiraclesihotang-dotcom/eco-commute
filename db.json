@@ -1,0 +1,13 @@
+{
+  "trips": [
+    {
+      "id": "1778943418790",
+      "origin": "Universitas Nusa Cendana",
+      "destination": "Kantor Gubernur",
+      "vehicle": "motor",
+      "distKm": 1464.13,
+      "gramPerTrip": 108346,
+      "createdAt": "2026-05-16T14:56:58.790Z"
+    }
+  ]
+}

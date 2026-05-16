@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoCommute — Kalkulator Jejak Karbon Perjalananmu</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/tabler-icons.min.css"/>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════ -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <i class="ti ti-leaf"></i>
+        <span>EcoCommute</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#fakta">Fakta Emisi</a>
+        <a href="#tentang">Tentang</a>
+        <a href="history.html">Riwayat</a>
+        <a href="calculate.html" class="nav-cta">Mulai Hitung</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-bg-circle circle-1"></div>
+    <div class="hero-bg-circle circle-2"></div>
+    <div class="hero-bg-circle circle-3"></div>
+
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <i class="ti ti-world-check"></i>
+        Social Impact Project &nbsp;·&nbsp; Gen Z for Sustainability
+      </div>
+
+      <h1 class="hero-title">
+        Seberapa <span class="highlight">hijau</span><br/>
+        perjalananmu<br/>
+        hari ini?
+      </h1>
+
+      <p class="hero-desc">
+        Masukkan rute harianmu, pilih kendaraan, dan temukan
+        seberapa besar jejak karbon yang kamu tinggalkan —
+        beserta rute paling ramah lingkungan.
+      </p>
+
+      <div class="hero-actions">
+        <a href="calculate.html" class="btn-primary">
+          <i class="ti ti-calculator"></i>
+          Mulai Hitung Emisi
+          <i class="ti ti-arrow-right"></i>
+        </a>
+        <a href="#cara-kerja" class="btn-secondary">
+          <i class="ti ti-info-circle"></i>
+          Pelajari Cara Kerjanya
+        </a>
+      </div>
+
+      <!-- Mini stats -->
+      <div class="hero-stats">
+        <div class="hstat">
+          <span class="hstat-val">74g</span>
+          <span class="hstat-lbl">CO₂/km · Motor</span>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <span class="hstat-val">171g</span>
+          <span class="hstat-lbl">CO₂/km · Mobil</span>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <span class="hstat-val">27g</span>
+          <span class="hstat-lbl">CO₂/km · Bus</span>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <span class="hstat-val">0g</span>
+          <span class="hstat-lbl">CO₂/km · Sepeda</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll untuk tahu lebih</span>
+      <i class="ti ti-chevrons-down"></i>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       CARA KERJA
+  ═══════════════════════════════════ -->
+  <section class="section" id="cara-kerja">
+    <div class="container">
+      <div class="section-label">
+        <i class="ti ti-settings-2"></i> Cara Kerja
+      </div>
+      <h2 class="section-title">Tiga langkah sederhana</h2>
+      <p class="section-sub">Tidak perlu daftar, tidak perlu bayar. Langsung pakai.</p>
+
+      <div class="steps-grid">
+        <div class="step-block">
+          <div class="step-icon green">
+            <i class="ti ti-map-pin"></i>
+          </div>
+          <div class="step-num">01</div>
+          <h3>Masukkan Rute</h3>
+          <p>
+            Ketik lokasi asal dan tujuanmu. Aplikasi otomatis mencari
+            koordinat lewat <strong>Nominatim API</strong> (OpenStreetMap)
+            — gratis, tanpa API key.
+          </p>
+        </div>
+
+        <div class="step-connector"><i class="ti ti-arrow-right"></i></div>
+
+        <div class="step-block">
+          <div class="step-icon teal">
+            <i class="ti ti-route"></i>
+          </div>
+          <div class="step-num">02</div>
+          <h3>Hitung Jarak & Rute</h3>
+          <p>
+            <strong>OSRM API</strong> menghitung jarak tempuh nyata
+            dan menampilkan rute di peta interaktif
+            <strong>Leaflet.js</strong> — open source sepenuhnya.
+          </p>
+        </div>
+
+        <div class="step-connector"><i class="ti ti-arrow-right"></i></div>
+
+        <div class="step-block">
+          <div class="step-icon amber">
+            <i class="ti ti-leaf"></i>
+          </div>
+          <div class="step-num">03</div>
+          <h3>Lihat Emisi & Rekomendasi</h3>
+          <p>
+            Emisi CO₂ dihitung berdasarkan data <strong>KLHK & IPCC</strong>,
+            lalu aplikasi merekomendasikan kendaraan dan rute
+            paling ramah lingkungan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       FAKTA EMISI
+  ═══════════════════════════════════ -->
+  <section class="section section-dark" id="fakta">
+    <div class="container">
+      <div class="section-label light">
+        <i class="ti ti-chart-bar"></i> Data Emisi
+      </div>
+      <h2 class="section-title light">Fakta emisi kendaraan di Indonesia</h2>
+      <p class="section-sub light">Berdasarkan data KLHK & IPCC</p>
+
+      <div class="emission-grid">
+        <div class="em-card">
+          <div class="em-icon"><i class="ti ti-car"></i></div>
+          <div class="em-name">Mobil Pribadi</div>
+          <div class="em-val">171</div>
+          <div class="em-unit">g CO₂ / km</div>
+          <div class="em-bar-wrap"><div class="em-bar" style="width:100%; background:#D85A30"></div></div>
+          <span class="em-tag bad">Tertinggi</span>
+        </div>
+
+        <div class="em-card">
+          <div class="em-icon"><i class="ti ti-motorbike"></i></div>
+          <div class="em-name">Motor Bensin</div>
+          <div class="em-val">74</div>
+          <div class="em-unit">g CO₂ / km</div>
+          <div class="em-bar-wrap"><div class="em-bar" style="width:43%; background:#BA7517"></div></div>
+          <span class="em-tag mid">Sedang</span>
+        </div>
+
+        <div class="em-card">
+          <div class="em-icon"><i class="ti ti-bus"></i></div>
+          <div class="em-name">Bus / Angkot</div>
+          <div class="em-val">27</div>
+          <div class="em-unit">g CO₂ / km</div>
+          <div class="em-bar-wrap"><div class="em-bar" style="width:16%; background:#1D9E75"></div></div>
+          <span class="em-tag ok">Rendah</span>
+        </div>
+
+        <div class="em-card">
+          <div class="em-icon"><i class="ti ti-bolt"></i></div>
+          <div class="em-name">Motor Listrik</div>
+          <div class="em-val">18</div>
+          <div class="em-unit">g CO₂ / km</div>
+          <div class="em-bar-wrap"><div class="em-bar" style="width:11%; background:#1D9E75"></div></div>
+          <span class="em-tag ok">Rendah</span>
+        </div>
+
+        <div class="em-card">
+          <div class="em-icon"><i class="ti ti-bike"></i></div>
+          <div class="em-name">Sepeda</div>
+          <div class="em-val">0</div>
+          <div class="em-unit">g CO₂ / km</div>
+          <div class="em-bar-wrap"><div class="em-bar" style="width:1%; background:#639922"></div></div>
+          <span class="em-tag best-tag">Nol Emisi 🌿</span>
+        </div>
+
+        <div class="em-card">
+          <div class="em-icon"><i class="ti ti-walk"></i></div>
+          <div class="em-name">Jalan Kaki</div>
+          <div class="em-val">0</div>
+          <div class="em-unit">g CO₂ / km</div>
+          <div class="em-bar-wrap"><div class="em-bar" style="width:1%; background:#639922"></div></div>
+          <span class="em-tag best-tag">Nol Emisi 🌿</span>
+        </div>
+      </div>
+
+      <div class="section-cta">
+        <p>Mau tahu emisi perjalanan harianmu sendiri?</p>
+        <a href="calculate.html" class="btn-primary">
+          <i class="ti ti-calculator"></i>
+          Hitung Sekarang
+          <i class="ti ti-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       TEKNOLOGI
+  ═══════════════════════════════════ -->
+  <section class="section" id="tentang">
+    <div class="container">
+      <div class="section-label">
+        <i class="ti ti-code"></i> Teknologi
+      </div>
+      <h2 class="section-title">Dibangun dengan teknologi gratis & terbuka</h2>
+
+      <div class="tech-grid">
+        <div class="tech-card">
+          <div class="tech-logo teal-logo"><i class="ti ti-map-2"></i></div>
+          <h4>Leaflet.js</h4>
+          <p>Library peta interaktif open source untuk menampilkan rute dan marker lokasi.</p>
+          <span class="tech-tag">Open Source</span>
+        </div>
+        <div class="tech-card">
+          <div class="tech-logo green-logo"><i class="ti ti-world"></i></div>
+          <h4>Nominatim API</h4>
+          <p>Geocoding dari OpenStreetMap — mengubah nama tempat menjadi koordinat.</p>
+          <span class="tech-tag">Gratis · No API Key</span>
+        </div>
+        <div class="tech-card">
+          <div class="tech-logo amber-logo"><i class="ti ti-route"></i></div>
+          <h4>OSRM API</h4>
+          <p>Open Source Routing Machine — menghitung jarak nyata dan rute terbaik.</p>
+          <span class="tech-tag">Gratis · No API Key</span>
+        </div>
+        <div class="tech-card">
+          <div class="tech-logo leaf-logo"><i class="ti ti-leaf"></i></div>
+          <h4>Data KLHK & IPCC</h4>
+          <p>Faktor emisi CO₂ berdasarkan data resmi pemerintah dan lembaga internasional.</p>
+          <span class="tech-tag">Data Resmi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       FOOTER CTA
+  ═══════════════════════════════════ -->
+  <section class="footer-cta">
+    <div class="container">
+      <h2>Mulai kurangi jejak karbonmu hari ini</h2>
+      <p>Setiap perjalanan yang lebih hijau adalah satu langkah kecil untuk bumi yang lebih baik.</p>
+      <a href="calculate.html" class="btn-primary large">
+        <i class="ti ti-calculator"></i>
+        Hitung Jejak Karbonku
+        <i class="ti ti-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="logo">
+        <i class="ti ti-leaf"></i>
+        <span>EcoCommute</span>
+      </a>
+      <p class="footer-note">
+        Social Impact Project · Data emisi: KLHK & IPCC
+      </p>
+      <p class="footer-note">
+        Peta: © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

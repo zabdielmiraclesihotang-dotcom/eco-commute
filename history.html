@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Riwayat Perjalanan — EcoCommute</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="history.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/tabler-icons.min.css"/>
+</head>
+<body>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <i class="ti ti-leaf"></i>
+        <span>EcoCommute</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="calculate.html">Hitung Emisi</a>
+        <a href="history.html" class="nav-cta">Riwayat</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════ PAGE HEADER ═══════════ -->
+  <div class="hist-hero">
+    <div class="hist-hero-inner">
+      <div class="section-label">
+        <i class="ti ti-history"></i> Riwayat
+      </div>
+      <h1>Riwayat Perjalananmu</h1>
+      <p>Semua perjalanan yang pernah kamu hitung, lengkap dengan data emisi karbon.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════ SUMMARY STATS ═══════════ -->
+  <div class="summary-bar" id="summary-bar">
+    <div class="summary-inner">
+
+      <div class="sum-stat">
+        <div class="sum-icon green-icon"><i class="ti ti-route"></i></div>
+        <div>
+          <div class="sum-val" id="sum-trips">—</div>
+          <div class="sum-lbl">Total Perjalanan</div>
+        </div>
+      </div>
+
+      <div class="sum-divider"></div>
+
+      <div class="sum-stat">
+        <div class="sum-icon red-icon"><i class="ti ti-cloud"></i></div>
+        <div>
+          <div class="sum-val" id="sum-co2">—</div>
+          <div class="sum-lbl">Total Emisi (kg CO₂)</div>
+        </div>
+      </div>
+
+      <div class="sum-divider"></div>
+
+      <div class="sum-stat">
+        <div class="sum-icon teal-icon"><i class="ti ti-road"></i></div>
+        <div>
+          <div class="sum-val" id="sum-dist">—</div>
+          <div class="sum-lbl">Total Jarak (km)</div>
+        </div>
+      </div>
+
+      <div class="sum-divider"></div>
+
+      <div class="sum-stat">
+        <div class="sum-icon amber-icon"><i class="ti ti-trees"></i></div>
+        <div>
+          <div class="sum-val" id="sum-trees">—</div>
+          <div class="sum-lbl">Pohon untuk Kompensasi</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════ MAIN CONTENT ═══════════ -->
+  <main class="hist-main container">
+
+    <!-- Toolbar: filter + hapus semua -->
+    <div class="hist-toolbar">
+
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all" onclick="filterTrips(this)">
+          <i class="ti ti-list"></i> Semua
+        </button>
+        <button class="filter-btn" data-filter="motor" onclick="filterTrips(this)">
+          <i class="ti ti-motorbike"></i> Motor
+        </button>
+        <button class="filter-btn" data-filter="mobil" onclick="filterTrips(this)">
+          <i class="ti ti-car"></i> Mobil
+        </button>
+        <button class="filter-btn" data-filter="bus" onclick="filterTrips(this)">
+          <i class="ti ti-bus"></i> Bus
+        </button>
+        <button class="filter-btn" data-filter="listrik" onclick="filterTrips(this)">
+          <i class="ti ti-bolt"></i> Listrik
+        </button>
+        <button class="filter-btn" data-filter="sepeda" onclick="filterTrips(this)">
+          <i class="ti ti-bike"></i> Sepeda
+        </button>
+        <button class="filter-btn" data-filter="jalan" onclick="filterTrips(this)">
+          <i class="ti ti-walk"></i> Jalan
+        </button>
+      </div>
+
+      <button class="delete-all-btn" id="delete-all-btn" onclick="confirmDeleteAll()">
+        <i class="ti ti-trash"></i> Hapus Semua
+      </button>
+
+    </div>
+
+    <!-- Daftar perjalanan -->
+    <div id="trip-list">
+      <!-- Diisi oleh history.js -->
+    </div>
+
+    <!-- Loading state -->
+    <div class="hist-loading" id="hist-loading">
+      <div class="spinner"></div>
+      <p>Memuat riwayat perjalanan...</p>
+    </div>
+
+    <!-- Empty state -->
+    <div class="hist-empty hidden" id="hist-empty">
+      <div class="empty-icon"><i class="ti ti-map-off"></i></div>
+      <h3>Belum ada riwayat perjalanan</h3>
+      <p>Mulai hitung emisi perjalananmu dan hasilnya akan tersimpan di sini.</p>
+      <a href="calculate.html" class="btn-primary">
+        <i class="ti ti-calculator"></i> Hitung Sekarang
+      </a>
+    </div>
+
+    <!-- Error state -->
+    <div class="hist-error hidden" id="hist-error">
+      <div class="empty-icon error-icon"><i class="ti ti-server-off"></i></div>
+      <h3>Server tidak tersedia</h3>
+      <p>Pastikan server sudah dijalankan dengan perintah <code>node server.js</code> di terminal.</p>
+      <button class="btn-primary" onclick="loadTrips()">
+        <i class="ti ti-refresh"></i> Coba Lagi
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ═══════════ MODAL KONFIRMASI HAPUS ═══════════ -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-icon"><i class="ti ti-alert-triangle"></i></div>
+      <h3 id="modal-title">Hapus semua riwayat?</h3>
+      <p id="modal-desc">Semua data perjalanan akan dihapus permanen dan tidak bisa dikembalikan.</p>
+      <div class="modal-actions">
+        <button class="modal-cancel" onclick="closeModal()">Batal</button>
+        <button class="modal-confirm" id="modal-confirm-btn">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ TOAST NOTIFIKASI ═══════════ -->
+  <div class="hist-toast hidden" id="hist-toast">
+    <i class="ti ti-check"></i>
+    <span id="hist-toast-msg">Berhasil dihapus.</span>
+  </div>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="logo">
+        <i class="ti ti-leaf"></i>
+        <span>EcoCommute</span>
+      </a>
+      <p class="footer-note">Social Impact Project · Data emisi: KLHK & IPCC</p>
+      <p class="footer-note">
+        Peta: © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/history.js"></script>
+
+</body>
+</html>

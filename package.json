@@ -1,0 +1,15 @@
+{
+  "name": "eco-commute",
+  "version": "1.0.0",
+  "description": "Kalkulator jejak karbon perjalanan harian — Social Impact Project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  },
+  "author": "",
+  "license": "ISC"
+}

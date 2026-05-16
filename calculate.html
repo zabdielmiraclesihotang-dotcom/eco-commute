@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hitung Emisi — EcoCommute</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/tabler-icons.min.css"/>
+  <link rel="stylesheet" href="calculate.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════ -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <i class="ti ti-leaf"></i>
+        <span>EcoCommute</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#cara-kerja">Cara Kerja</a>
+        <a href="index.html#fakta">Fakta Emisi</a>
+        <a href="index.html#tentang">Tentang</a>
+        <a href="history.html">Riwayat</a>
+        <a href="calculate.html" class="nav-cta">Mulai Hitung</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════
+       PAGE HERO
+  ═══════════════════════════════════ -->
+  <div class="calc-hero">
+    <div class="calc-hero-inner">
+      <div class="section-label">
+        <i class="ti ti-calculator"></i> Kalkulator Emisi
+      </div>
+      <h1>Hitung Jejak Karbonmu</h1>
+      <p>Masukkan rute dan kendaraan, kami hitung emisi CO₂ beserta rekomendasinya.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       MAIN LAYOUT
+  ═══════════════════════════════════ -->
+  <div class="calc-layout">
+
+    <!-- ── LEFT: INPUT PANEL ── -->
+    <div class="calc-panel">
+
+      <!-- Rute -->
+      <div class="card">
+        <div class="card-title">
+          <i class="ti ti-map-pin"></i> Rute Perjalanan
+        </div>
+
+        <div class="field">
+          <label for="origin">Lokasi Asal</label>
+          <div class="field-wrap">
+            <i class="ti ti-current-location"></i>
+            <input
+              type="text"
+              id="origin"
+              placeholder="cth. Universitas Nusa Cendana"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="route-connector">
+          <div class="route-dots">
+            <div class="route-dot filled"></div>
+            <div class="route-line-v"></div>
+            <div class="route-dot"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="destination">Lokasi Tujuan</label>
+          <div class="field-wrap">
+            <i class="ti ti-flag"></i>
+            <input
+              type="text"
+              id="destination"
+              placeholder="cth. Kantor Gubernur NTT"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Kendaraan -->
+      <div class="card">
+        <div class="card-title">
+          <i class="ti ti-car"></i> Pilih Kendaraan
+        </div>
+        <div class="vehicle-grid">
+
+          <div class="vehicle-opt">
+            <input type="radio" name="vehicle" id="v-motor" value="motor" checked/>
+            <label for="v-motor">
+              <i class="ti ti-motorbike"></i>
+              Motor Bensin
+              <span class="vehicle-em">74 g CO₂/km</span>
+            </label>
+          </div>
+
+          <div class="vehicle-opt">
+            <input type="radio" name="vehicle" id="v-mobil" value="mobil"/>
+            <label for="v-mobil">
+              <i class="ti ti-car"></i>
+              Mobil Pribadi
+              <span class="vehicle-em">171 g CO₂/km</span>
+            </label>
+          </div>
+
+          <div class="vehicle-opt">
+            <input type="radio" name="vehicle" id="v-bus" value="bus"/>
+            <label for="v-bus">
+              <i class="ti ti-bus"></i>
+              Bus / Angkot
+              <span class="vehicle-em">27 g CO₂/km</span>
+            </label>
+          </div>
+
+          <div class="vehicle-opt">
+            <input type="radio" name="vehicle" id="v-listrik" value="listrik"/>
+            <label for="v-listrik">
+              <i class="ti ti-bolt"></i>
+              Motor Listrik
+              <span class="vehicle-em">18 g CO₂/km</span>
+            </label>
+          </div>
+
+          <div class="vehicle-opt">
+            <input type="radio" name="vehicle" id="v-sepeda" value="sepeda"/>
+            <label for="v-sepeda">
+              <i class="ti ti-bike"></i>
+              Sepeda
+              <span class="vehicle-em">0 g CO₂/km</span>
+            </label>
+          </div>
+
+          <div class="vehicle-opt">
+            <input type="radio" name="vehicle" id="v-jalan" value="jalan"/>
+            <label for="v-jalan">
+              <i class="ti ti-walk"></i>
+              Jalan Kaki
+              <span class="vehicle-em">0 g CO₂/km</span>
+            </label>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Tombol Hitung -->
+      <button class="btn-calc" id="btnCalc">
+        <i class="ti ti-calculator"></i>
+        Hitung Emisi Sekarang
+      </button>
+
+      <!-- Loading bar -->
+      <div class="loading-bar" id="loadingBar"></div>
+
+      <!-- Error toast -->
+      <div class="toast" id="toast">
+        <i class="ti ti-alert-circle"></i>
+        <span id="toastMsg"></span>
+      </div>
+
+    </div>
+
+    <!-- ── RIGHT: PETA + HASIL ── -->
+    <div class="map-column">
+
+      <!-- Peta Leaflet -->
+      <div id="map"></div>
+
+     <!-- Hasil Emisi (hidden until calculated) -->
+      <div class="result-card" id="resultCard">
+
+        <div class="result-header">
+          <h3><i class="ti ti-leaf"></i> Hasil Perhitungan</h3>
+          <div class="result-dist">
+            <i class="ti ti-road"></i>
+            <span id="distLabel">–</span>
+          </div>
+        </div>
+
+        <div class="result-body">
+
+          <!-- Emisi utama -->
+          <div class="emission-main">
+            <div class="emission-icon-big" id="emIconBig">
+              <i class="ti ti-motorbike"></i>
+            </div>
+            <div>
+              <div class="emission-number" id="emNumber">–</div>
+              <div class="emission-label">gram CO₂ per perjalanan</div>
+            </div>
+            <span class="emission-badge" id="emBadge">–</span>
+          </div>
+
+          <!-- Rekomendasi -->
+          <div class="rec-box">
+            <i class="ti ti-bulb"></i>
+            <p id="recText">–</p>
+          </div>
+
+          <!-- Tombol Simpan / Batalkan -->
+          <div class="result-actions" id="resultActions">
+            <button class="btn-save" id="btnSave" onclick="saveTrip()">
+              <i class="ti ti-device-floppy"></i>
+              Simpan ke Riwayat
+            </button>
+            <button class="btn-cancel" id="btnCancel" onclick="cancelTrip()">
+              <i class="ti ti-x"></i>
+              Batalkan
+            </button>
+          </div>
+
+          <!-- Status setelah simpan -->
+          <div class="save-status hidden" id="saveStatus">
+            <i class="ti ti-circle-check"></i>
+            <span id="saveStatusMsg">Perjalanan disimpan!</span>
+            <a href="history.html">Lihat Riwayat →</a>
+          </div>
+
+        </div>
+      </div>
+      </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="logo">
+        <i class="ti ti-leaf"></i>
+        <span>EcoCommute</span>
+      </a>
+      <p class="footer-note">Social Impact Project · Data emisi: KLHK & IPCC</p>
+      <p class="footer-note">
+        Peta: © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors
+      </p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════
+       SCRIPTS
+       Urutan: library → data → api → map → app
+  ═══════════════════════════════════ -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/carbon.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
